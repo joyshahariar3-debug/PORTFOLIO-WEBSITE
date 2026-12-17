@@ -93,13 +93,6 @@ export default function App() {
     setHasCustomEdits(false);
   };
 
-  const handleUpdateProfilePhoto = (profilePhotoUrl: string | null) => {
-    updateAndPersist((prev) => ({
-      ...prev,
-      profile: {...prev.profile, profilePhotoUrl},
-    }));
-  };
-
   const handleUpdateSkills = (skillCategories: SkillCategory[]) => {
     updateAndPersist((prev) => ({...prev, skillCategories}));
   };
@@ -143,7 +136,6 @@ export default function App() {
           profile={data.profile}
           theme={theme}
           onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
-          onUpdateProfilePhoto={handleUpdateProfilePhoto}
           hasCustomEdits={hasCustomEdits}
           onResetAllEdits={handleResetAllEdits}
         />
