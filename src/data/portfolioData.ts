@@ -1,3 +1,5 @@
+import digitalMarketingVisual from '../assets/images/digital_marketing_visual_1797537264612.jpg';
+import titanicProjectCover from '../assets/images/titanic_project_cover_1797537263508.jpg';
 import {PortfolioData} from '../types/portfolio';
 
 /**
@@ -148,7 +150,7 @@ export const initialPortfolioData: PortfolioData = {
         'Train and evaluate foundational machine learning classification models for survival prediction.',
         'Document workflow findings clearly for academic presentation and future refinement.',
       ],
-      coverImageUrl: '/src/assets/images/titanic_project_cover_1797537263508.jpg',
+      coverImageUrl: titanicProjectCover,
       githubUrl: '',
       resultsNote:
         'Project results and evaluation metrics placeholder — update this field once final verified evaluation outputs and repository documentation are ready to publish.',
@@ -175,7 +177,7 @@ export const initialPortfolioData: PortfolioData = {
     area: 'Digital Marketing',
     description:
       'Learning digital marketing concepts and practical marketing techniques, building a strong foundation in audience communication, campaign strategy, and online business principles.',
-    visualUrl: '/src/assets/images/digital_marketing_visual_1797537264612.jpg',
+    visualUrl: digitalMarketingVisual,
     focusTopics: [
       'Digital Marketing Fundamentals',
       'Social Media Marketing Concepts',

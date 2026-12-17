@@ -128,11 +128,10 @@ export default function Footer({profile}: FooterProps) {
 
               <div>
                 <h4 className="font-display font-bold text-[#0B1E3D] dark:text-white mb-1">
-                  2. Publishing Online
+                  2. Publishing to GitHub Pages
                 </h4>
                 <p className="text-slate-600 dark:text-slate-300">
-                  Run <code className="font-mono-tabular text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">npm run build</code> to generate the production bundle in{' '}
-                  <code className="font-mono-tabular text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">dist/</code>, or publish directly via GitHub Pages, Vercel, Netlify, or Cloud Run.
+                  Do not deploy the raw repository root directly (browsers cannot execute <code className="font-mono-tabular text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">.tsx</code> files). Push to the <code className="font-mono-tabular text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">main</code> branch on GitHub and set <strong>Settings → Pages → Source</strong> to <strong>GitHub Actions</strong>. The included workflow (<code className="font-mono-tabular text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">.github/workflows/deploy.yml</code>) automatically runs <code className="font-mono-tabular text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">npm run build</code> and publishes the compiled <code className="font-mono-tabular text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">dist/</code> folder with relative asset paths.
                 </p>
               </div>
             </div>
