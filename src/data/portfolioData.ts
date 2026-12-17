@@ -31,8 +31,7 @@ export const initialPortfolioData: PortfolioData = {
     currentLocation: 'Birulia, Savar, Bangladesh',
     email: 'joy242-16-069@diu.edu.bd',
     linkedin: 'https://www.linkedin.com/in/shahariarkabirjoy/',
-    // Replace with '/images/profile.jpg' after placing your image in /public/images/
-    profilePhotoUrl: null,
+    profilePhotoUrl: './assets/aistudio/IMG-20240901-WA0012_f133f8d3.jpg',
     heroSummary:
       'Undergraduate Computing and Information System student at Daffodil International University focused on practical technology, artificial intelligence exploration, digital marketing, and meaningful community involvement.',
   },

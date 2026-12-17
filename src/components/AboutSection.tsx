@@ -52,11 +52,36 @@ export default function AboutSection({profile, paragraphs}: AboutSectionProps) {
               About Me
             </h2>
 
-            <div className="space-y-4 text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-[68ch]">
-              {paragraphs.map((text, idx) => (
-                <p key={idx}>{text}</p>
-              ))}
+            <div className="flex flex-col sm:flex-row gap-6 items-start mb-5">
+              {profile.profilePhotoUrl && (
+                <div className="group w-44 sm:w-44 aspect-[3/4] shrink-0 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-[#0B1E3D] p-1.5 shadow-sm transition-all duration-300 hover:border-blue-500/60 hover:shadow-md">
+                  <div className="w-full h-full overflow-hidden rounded-xl bg-slate-950/20">
+                    <img
+                      src={profile.profilePhotoUrl}
+                      alt={`${profile.fullName} — Computing and Information System student`}
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div className="space-y-4 text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-[68ch]">
+                {paragraphs.slice(0, 2).map((text, idx) => (
+                  <p key={idx}>{text}</p>
+                ))}
+              </div>
             </div>
+
+            {paragraphs.length > 2 && (
+              <div className="space-y-4 text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-[68ch]">
+                {paragraphs.slice(2).map((text, idx) => (
+                  <p key={idx + 2}>{text}</p>
+                ))}
+              </div>
+            )}
 
             <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>

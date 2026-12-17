@@ -52,8 +52,16 @@ export default function App() {
     let active = true;
     loadPortfolioData(initialPortfolioData).then((loaded) => {
       if (!active) return;
-      setData(loaded);
-      const isModified = JSON.stringify(loaded) !== JSON.stringify(initialPortfolioData);
+      const hydrated: PortfolioData = {
+        ...loaded,
+        profile: {
+          ...loaded.profile,
+          profilePhotoUrl:
+            loaded.profile.profilePhotoUrl || initialPortfolioData.profile.profilePhotoUrl,
+        },
+      };
+      setData(hydrated);
+      const isModified = JSON.stringify(hydrated) !== JSON.stringify(initialPortfolioData);
       setHasCustomEdits(isModified);
     });
     return () => {

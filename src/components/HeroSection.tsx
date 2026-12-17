@@ -1,5 +1,6 @@
-import {ArrowRight, Camera, Mail, Moon, RotateCcw, Sun, Trash2, Upload} from 'lucide-react';
+import {ArrowRight, Camera, Mail, Moon, RotateCcw, Sun, Upload} from 'lucide-react';
 import {ChangeEvent, useRef} from 'react';
+import {initialPortfolioData} from '../data/portfolioData';
 import {ProfileInfo} from '../types/portfolio';
 import {readFileAsDataUrl} from '../utils/storage';
 
@@ -131,21 +132,23 @@ export default function HeroSection({
             </div>
           </div>
 
-          {/* Right Column: Replaceable Profile Photo Frame */}
-          <div className="lg:col-span-5 flex flex-col">
-            <div className="relative flex-1 min-h-[340px] lg:min-h-[420px] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-[#0B1E3D] text-white flex flex-col justify-between p-6 shadow-sm">
+          {/* Right Column: Portrait Photo Frame */}
+          <div className="lg:col-span-5 flex flex-col items-center lg:items-end justify-center">
+            <div className="group relative w-full max-w-[380px] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-[#0B1E3D] text-white flex flex-col p-4 sm:p-5 shadow-md transition-all duration-300 hover:border-blue-400/70 dark:hover:border-blue-500/70 hover:shadow-lg">
               {profile.profilePhotoUrl ? (
-                <div className="flex-1 flex items-center justify-center overflow-hidden rounded-xl bg-slate-950/40">
+                <div className="relative w-full aspect-[3/4] overflow-hidden rounded-xl bg-slate-950/30 ring-1 ring-white/10">
                   <img
                     src={profile.profilePhotoUrl}
                     alt={`${profile.fullName} portrait`}
                     referrerPolicy="no-referrer"
-                    className="w-full h-full max-h-[380px] lg:max-h-[440px] object-contain"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
                   />
                 </div>
               ) : (
-                /* Intentional Architectural Monogram Placeholder */
-                <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center py-6">
+                /* Fallback Monogram Placeholder */
+                <div className="relative z-10 w-full aspect-[3/4] flex flex-col items-center justify-center text-center py-6">
                   <div
                     aria-hidden="true"
                     className="w-28 h-28 rounded-full border border-blue-400/40 bg-gradient-to-br from-blue-500/20 to-slate-900/60 flex items-center justify-center mb-5"
@@ -157,16 +160,11 @@ export default function HeroSection({
                   <p className="font-display text-lg font-semibold text-white">
                     Profile Photo Placeholder
                   </p>
-                  <p className="text-xs text-blue-200/80 max-w-xs mt-1.5 leading-relaxed">
-                    Upload your own photograph here anytime, or configure{' '}
-                    <code className="font-mono-tabular text-blue-100">profilePhotoUrl</code> in{' '}
-                    <code className="font-mono-tabular text-blue-100">portfolioData.ts</code>.
-                  </p>
                 </div>
               )}
 
               {/* Upload / Replace Controls */}
-              <div className="relative z-10 flex items-center justify-between gap-2 pt-4 mt-auto">
+              <div className="relative z-10 flex items-center justify-between gap-2 pt-4">
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -193,15 +191,17 @@ export default function HeroSection({
                   )}
                 </button>
 
-                {profile.profilePhotoUrl && (
+                {profile.profilePhotoUrl !== initialPortfolioData.profile.profilePhotoUrl && (
                   <button
                     type="button"
-                    onClick={() => onUpdateProfilePhoto(null)}
-                    aria-label="Remove uploaded profile photo"
+                    onClick={() =>
+                      onUpdateProfilePhoto(initialPortfolioData.profile.profilePhotoUrl)
+                    }
+                    aria-label="Restore original profile photo"
                     className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-slate-900/80 hover:bg-slate-900 border border-white/20 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Reset</span>
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Restore</span>
                   </button>
                 )}
               </div>
